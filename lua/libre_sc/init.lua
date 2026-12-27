@@ -24,6 +24,7 @@
 --- @class LibreSCConfig_Other
 --- @field rob_distance string
 --- @field rob_counter string
+--- @field rob_expire string
 
 --- @class LibreSocialCredits
 --- @field Config LibreSCConfig

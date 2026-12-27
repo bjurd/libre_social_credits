@@ -80,11 +80,15 @@
 		// Miscellaneous settings
 
 		// Maximum distance a player can be robbed from.
-		// 0 or less will give an infinite distance.
+		// Setting to 0 or less will give an infinite distance.
 		"rob_distance"			"125"
 
 		// How much the victim will earn, and the robber will lose, if the victim counters a rob.
-		// 0 or less to disable.
+		// Set to 0 or less to disable.
 		"rob_counter"			"50"
+
+		// How many seconds until a rob attempt times out.
+		// Set to 0 or less to disable.
+		"rob_expire"			"30"
 	}
 }

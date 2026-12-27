@@ -18,6 +18,11 @@ LibreSC:RegisterCommand("rob", function(self, Player, Arguments)
 		return
 	end
 
+	if Found:HasGodMode() or Found.buildmode then
+		Player:ChatPrint("You can't rob protected players!")
+		return
+	end
+
 	local Distance = tonumber(LibreSC.Config.other.rob_distance) or 0
 
 	if Distance > 0 and Found:WorldSpaceCenter():DistToSqr(Player:WorldSpaceCenter()) > (Distance * Distance) then
@@ -50,6 +55,7 @@ LibreSC:RegisterCommand("rob", function(self, Player, Arguments)
 	local function EndSession()
 		hook.Remove("entity_killed", Identifier)
 		hook.Remove("player_disconnect", Identifier)
+		timer.Remove(Identifier)
 	end
 
 	gameevent.Listen("entity_killed")
@@ -117,4 +123,15 @@ LibreSC:RegisterCommand("rob", function(self, Player, Arguments)
 			Found:ChatPrint("Your robber left!")
 		end
 	end)
+
+	local ExpireTime = tonumber(LibreSC.Config.other.rob_expire) or 0
+
+	if ExpireTime > 0 then
+		timer.Create(Identifier, ExpireTime, 1, function()
+			EndSession()
+
+			Player:ChatPrint(string.format("You ran out of time to rob %s!", Found:Nick()))
+			Found:ChatPrint(string.format("%s ran out of time to rob you!", Player:Nick()))
+		end)
+	end
 end)
