@@ -41,7 +41,7 @@ LibreSC:RegisterCommand("bounty", function(self, Player, Arguments)
 
 	-- Some addon support...
 	if Found:HasGodMode() or Found.buildmode then
-		Player:ChatPrint("You can't place a hit on protected players!")
+		Player:ChatPrint("You can't place a bounty on protected players!")
 		return
 	end
 
