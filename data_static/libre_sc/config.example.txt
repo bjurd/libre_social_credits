@@ -71,5 +71,20 @@
 		"leaderboard"	"leaderboard"
 
 		"bounty"		"bounty"
+
+		"rob"			"rob"
+	}
+
+	"other"
+	{
+		// Miscellaneous settings
+
+		// Maximum distance a player can be robbed from.
+		// 0 or less will give an infinite distance.
+		"rob_distance"			"125"
+
+		// How much the victim will earn, and the robber will lose, if the victim counters a rob.
+		// 0 or less to disable.
+		"rob_counter"			"50"
 	}
 }

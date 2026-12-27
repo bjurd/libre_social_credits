@@ -3,6 +3,7 @@
 --- @field commands LibreSCConfig_Commands
 --- @field earn LibreSCConfig_Earn
 --- @field cost LibreSCConfig_Cost
+--- @field other LibreSCConfig_Other
 
 --- @class LibreSCConfig_Commands
 --- @field prefix string
@@ -19,6 +20,10 @@
 
 --- @class LibreSCConfig_Cost
 --- @field explode string
+
+--- @class LibreSCConfig_Other
+--- @field rob_distance string
+--- @field rob_counter string
 
 --- @class LibreSocialCredits
 --- @field Config LibreSCConfig
